@@ -1,0 +1,21 @@
+name: Publicar Vortex Hub
+on:
+  push:
+    paths: ['.github/workflows/publicar.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Juntar y comprobar
+        run: |
+          cat partes/VortexHub-Setup-1.0.0.exe.part* > VortexHub-Setup-1.0.0.exe
+          echo "f498365eef89dcd5adac5c988b07fa02a394da924671176ab544c99d45cf52c1  VortexHub-Setup-1.0.0.exe" | sha256sum -c
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' 'Primera version de Vortex Hub para Windows 10 y 11 (64 bits).' '' '- Junta tus juegos de Steam, Epic Games, Roblox, Minecraft, GOG y Riot.' '- Modo patata para PCs con pocos recursos.' '- Cuenta tus horas, favoritos y buscador.' '' 'Descarga VortexHub-Setup-1.0.0.exe y abrelo. Hecho por Liam_uwu777.' > notas.md
+          gh release create v1.0.0 VortexHub-Setup-1.0.0.exe --repo "$GITHUB_REPOSITORY" --title "Vortex Hub 1.0.0" --notes-file notas.md --latest
